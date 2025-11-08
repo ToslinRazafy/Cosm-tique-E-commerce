@@ -46,11 +46,11 @@ export const useProducts = () => {
     setError(null);
     try {
       const formData = new FormData();
-      formData.append(
-        "produit",
-        new Blob([JSON.stringify(productData)], { type: "application/json" })
-      );
-      if (imageFile) formData.append("image", imageFile);
+        formData.append(
+          "produit",
+          new Blob([JSON.stringify(productData)], { type: "application/json" })
+        );
+        if (imageFile) formData.append("image", imageFile);
 
       const response = await api.post("/admin/products", formData, {
         headers: { "Content-Type": "multipart/form-data" },
